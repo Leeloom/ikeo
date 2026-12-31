@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { updateGame } from "lib/game"
 
 // Connects to data-controller="level-2"
 export default class extends Controller {
@@ -25,24 +26,11 @@ export default class extends Controller {
   }
 
   cave(){
-    fetch('/games/update', {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-      },
-      body: JSON.stringify({
-        level: 3
-      })
-    })
-      .then(response => response.json())
-      .then(data => {
-        console.log('Success:', data);
+    updateGame({ level: 3 })
+      .then(() => {
         window.location.href = "/cave";
       })
-      .catch((error) => {
-        console.error('Error:', error);
-      });
+      .catch(error => console.error('Error:', error));
   }
 
   openDrawer(evt){

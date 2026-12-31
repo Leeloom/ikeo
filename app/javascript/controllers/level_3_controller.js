@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { updateGame } from "lib/game"
 
 // Connects to data-controller="level-3"
 export default class extends Controller {
@@ -30,25 +31,11 @@ export default class extends Controller {
 
     setTimeout(() => {
 
-      fetch('/games/update', {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-        },
-        body: JSON.stringify({
-          level: 4,
-          address: "68 avenue Parmentier"
-        })
-      })
-        .then(response => response.json())
-        .then(data => {
-          console.log('Success:', data);
+      updateGame({ level: 4, address: "68 avenue Parmentier" })
+        .then(() => {
           window.location.href = "/cart";
         })
-        .catch((error) => {
-          console.error('Error:', error);
-        });
+        .catch(error => console.error('Error:', error));
     }, 5000);
 
   }

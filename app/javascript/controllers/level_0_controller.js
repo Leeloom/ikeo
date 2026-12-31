@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { updateGame } from "lib/game"
 
 // Connects to data-controller="level-0"
 export default class extends Controller {
@@ -25,26 +26,13 @@ export default class extends Controller {
 
   switchLight(){
     this.mouseTarget.classList.remove("cursor");
-    fetch('/games/update', {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-      },
-      body: JSON.stringify({
-        level: 1
-      })
-    })
-      .then(response => response.json())
-      .then(data => {
-        console.log('Success:', data);
+    updateGame({ level: 1 })
+      .then(() => {
         setTimeout(function() {
           window.location.href = "/cart";
         }, 2000);
       })
-      .catch((error) => {
-        console.error('Error:', error);
-      });
+      .catch(error => console.error('Error:', error));
   }
 
   move(e) {
