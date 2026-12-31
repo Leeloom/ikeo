@@ -23,8 +23,6 @@ export default class extends Controller {
 
     this.bubbleTarget.classList.remove("d-none");
 
-    console.log(this.texteValue)
-    console.log(this.spanTarget)
 
     const options = {strings: level6, typeSpeed: 40};
     new Typed(this.spanTarget, options)

@@ -95,7 +95,6 @@ export default class extends Controller {
 
 
    jump(){
-    console.log("jump")
     this.sacadosTarget.classList.add('jump');
     this.buttonTarget.classList.remove("disabled");
    }
