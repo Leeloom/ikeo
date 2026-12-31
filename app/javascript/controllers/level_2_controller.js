@@ -20,7 +20,7 @@ export default class extends Controller {
     this.cursorkeyTarget.classList.add("custom-cursor");
     this.homekeyTarget.classList.remove("d-none");
     this.brusaliicaveTarget.classList.add("d-none");
-    evt.currentTarget.src = "http://res.cloudinary.com/dwwqcadjv/image/upload/v1/development/aaqw22s37ljtnq1fjiexbsc9qx7s";
+    evt.currentTarget.src = "https://res.cloudinary.com/dwwqcadjv/image/upload/v1/development/aaqw22s37ljtnq1fjiexbsc9qx7s";
     evt.currentTarget.removeAttribute('data-action');
   }
 
@@ -50,7 +50,7 @@ export default class extends Controller {
   }
 
   closeDrawer(evt){
-    evt.currentTarget.src = "http://res.cloudinary.com/dwwqcadjv/image/upload/v1/development/aaqw22s37ljtnq1fjiexbsc9qx7s";
+    evt.currentTarget.src = "https://res.cloudinary.com/dwwqcadjv/image/upload/v1/development/aaqw22s37ljtnq1fjiexbsc9qx7s";
   }
 
   move(){
