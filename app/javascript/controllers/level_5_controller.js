@@ -48,14 +48,13 @@ export default class extends Controller {
       .then(response => response.json())
       .then(data => {
         console.log('Success:', data);
+        setTimeout(function() {
+          window.location.href = "/finish";
+        }, 1000);
       })
       .catch((error) => {
         console.error('Error:', error);
       });
-
-      setTimeout(function() {
-        window.location.href = "/finish";
-    }, 1000);
   }
 
   move(){}
