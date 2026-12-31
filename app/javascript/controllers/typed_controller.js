@@ -26,6 +26,17 @@ const level4Cart = [
 const level5Cart = [
   "Génial ! J’ai enfin tout ce qu'il faut ! Il ne reste plus qu'à payer et je serais enfin libre !"
 ]
+
+// Pour chaque niveau : la page où Koko parle, son texte et un délai éventuel
+const dialogues = {
+  0: { page: "/", strings: level0Home },
+  1: { page: "/cart", strings: level1Cart },
+  2: { page: "/cart", strings: level2Cart },
+  3: { page: "/cave", strings: level3Cave, delay: 10000 },
+  4: { page: "/cart", strings: level4Cart },
+  5: { page: "/cart", strings: level5Cart }
+}
+
 // Connects to data-controller="typed"
 export default class extends Controller {
   static values = {
@@ -34,7 +45,6 @@ export default class extends Controller {
   static targets = ["bubble", "span"]
 
   connect() {
-    // clearTimeout(this.timeout)
     this.speak(null, 2000);
   }
 
@@ -42,98 +52,18 @@ export default class extends Controller {
     this.bubbleTarget.classList.toggle("d-none");
   }
 
+  // Appelée au chargement de la page, ou au clic sur Koko (evt est alors défini)
   speak(evt, time) {
-    console.log(this.levelValue)
     clearTimeout(this.timeout)
     if (this.typed) { this.typed.stop() }
 
-    switch(this.levelValue){
-      case 0 :
-        if (evt || window.location.pathname == "/"){
-          const options0 = {
-            strings: level0Home,
-            typeSpeed: 30
-          };
+    const dialogue = dialogues[this.levelValue]
+    if (!dialogue) { return; }
+    if (!evt && window.location.pathname !== dialogue.page) { return; }
 
-
-          this.timeout = setTimeout(() => {
-            this.bubbleTarget.classList.remove("d-none");
-            this.typed = new Typed(this.spanTarget, options0);
-          }, time || 0);
-        }
-      break;
-      case 1 :
-        if (evt || window.location.pathname == "/cart"){
-          const options0 = {
-            strings: level1Cart,
-            typeSpeed: 30
-          };
-
-          this.timeout = setTimeout(() => {
-            this.bubbleTarget.classList.remove("d-none");
-            this.typed = new Typed(this.spanTarget, options0);
-          }, time || 0);
-        }
-      break;
-      case 2 :
-        if (evt || window.location.pathname == "/cart"){
-          const options0 = {
-            strings: level2Cart,
-            typeSpeed: 30
-          };
-
-
-          this.timeout = setTimeout(() => {
-            this.bubbleTarget.classList.remove("d-none");
-            this.typed = new Typed(this.spanTarget, options0);
-          }, time || 0);
-        }
-      break;
-      case 3 :
-        if (evt || window.location.pathname == "/cave"){
-          const options0 = {
-            strings: level3Cave,
-            typeSpeed: 30
-          };
-
-
-          this.timeout = setTimeout(() => {
-            setTimeout(() => {
-              this.bubbleTarget.classList.remove("d-none");
-              this.typed = new Typed(this.spanTarget, options0);
-
-            }, 10000);
-          }, time || 0);
-        }
-      break;
-      case 4 :
-        if (evt || window.location.pathname == "/cart"){
-          const options0 = {
-            strings: level4Cart,
-            typeSpeed: 30
-          };
-
-
-          this.timeout = setTimeout(() => {
-            this.bubbleTarget.classList.remove("d-none");
-            this.typed = new Typed(this.spanTarget, options0);
-          }, time || 0);
-        }
-      break;
-      case 5 :
-        if (evt || window.location.pathname == "/cart"){
-          const options0 = {
-            strings: level5Cart,
-            typeSpeed: 30
-          };
-
-
-          this.timeout = setTimeout(() => {
-            this.bubbleTarget.classList.remove("d-none");
-            this.typed = new Typed(this.spanTarget, options0);
-          }, time || 0);
-        }
-      break;
-    }
+    this.timeout = setTimeout(() => {
+      this.bubbleTarget.classList.remove("d-none");
+      this.typed = new Typed(this.spanTarget, { strings: dialogue.strings, typeSpeed: 30 });
+    }, (time || 0) + (dialogue.delay || 0));
   }
 }
