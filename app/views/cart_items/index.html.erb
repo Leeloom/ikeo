@@ -43,7 +43,7 @@
     <% price += article.price %>
     <% end %>
 <%#   <hr class="doodle"> %>
-  <h3 class="doodle-border">Prix total : <%=price %>0€</h2>
+  <h3 class="doodle-border">Prix total : <%=price %>0€</h3>
 <%#   <hr class="doodle"> %>
 
   <div class="doodle-border form">
@@ -61,7 +61,7 @@
         <%= f.input :address, readonly: true, input_html: { value: current_user.current_game.address, class: "", data: { "level_#{current_user.current_game.level if user_signed_in?}_target": 'addressCredit' }}, placeholder: "********" , label: "Adresse"%>
       <% end %>
       <div class="doodle submit-flex" >
-        <button class="disabled doodle", data-action =<%=cart_button_action((current_user.current_game if user_signed_in?))%> data-level-<%= current_user.current_game.level if user_signed_in? %>-target="button">Payer</button>
+        <button class="disabled doodle" data-action="<%= cart_button_action((current_user.current_game if user_signed_in?)) %>" data-level-<%= current_user.current_game.level if user_signed_in? %>-target="button">Payer</button>
       </div>
   </div>
 
