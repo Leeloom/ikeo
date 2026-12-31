@@ -24,14 +24,14 @@ Le site ressemble à une boutique ordinaire, avec ses pièces, ses articles, sa 
 
 ## Technique
 
-- Ruby 3.1.2, Rails 7.0, PostgreSQL
+- Ruby 3.4, Rails 8.1, PostgreSQL (Ruby 3.1 et Rails 7.0 à l'origine)
 - Hotwire (Turbo et Stimulus) : un contrôleur Stimulus par étape du jeu
 - Devise pour les comptes, Active Storage et Cloudinary pour les photos
 - Sass et Bootstrap, avec un habillage dessiné à la main
 
 ## Lancer le projet
 
-Il faut Ruby 3.1.2, PostgreSQL et un compte Cloudinary. Dans un fichier `.env` à la racine :
+Il faut Ruby 3.4.13, PostgreSQL et un compte Cloudinary. Dans un fichier `.env` à la racine :
 
 ```
 CLOUDINARY_URL=cloudinary://...
@@ -64,6 +64,7 @@ Le tag [`v1-bootcamp-2023`](https://github.com/Leeloom/ikeo/tree/v1-bootcamp-202
 - le changement d'étape attend que la progression soit enregistrée ;
 - l'animation finale pèse 0,3 Mo au lieu de 17 ;
 - les images Cloudinary sont chargées en HTTPS ;
-- quelques erreurs HTML et JavaScript sont corrigées.
+- quelques erreurs HTML et JavaScript sont corrigées ;
+- Ruby, Rails et les gems sont à jour.
 
 Ikeo est une parodie réalisée dans un cadre pédagogique, sans lien avec IKEA.
